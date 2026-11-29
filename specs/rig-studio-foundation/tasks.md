@@ -19,7 +19,7 @@ Marca la casilla al terminar cada tarea y la de la fase al cerrarla.
 - [x] **Fase 0 — Bootstrap** (T01–T08) · 8/8
 - [x] **Fase 1 — Contrato de escena** (T09–T19) · 11/11
 - [ ] **Fase 2 — Núcleo geométrico** (T20–T32) · 12/13 (T28 abierta: CA-19 como desviación aceptada)
-- [ ] **Fase 3 — Canal y visor** (T33–T43) · 0/11
+- [ ] **Fase 3 — Canal y visor** (T33–T43) · 2/11
 - [ ] **Fase 4 — Cierre** (T44–T46) · 0/3
 
 **Verificación de la Fase 2 (2026-11-24, [`verification-fase-2.md`](verification-fase-2.md)):** PASS con una
@@ -85,8 +85,8 @@ ejecutado aún en GitHub**), arnés `pytest-qt 4.5.0` con marcador `gui` y diagn
 - [ ] T30 `tests/test_geometry.py`: camino sin copia
 - [ ] T31 `tests/test_geometry_errors.py`: entradas no conformes
 - [ ] T32 `tests/test_gil.py`: liberación del intérprete
-- [ ] T33 `app/viewer_bridge.py`: canal, handshake y vía alternativa
-- [ ] T34 `tests/test_viewer_bridge.py` con dobles
+- [x] T33 `app/viewer_bridge.py`: canal, handshake y vía alternativa
+- [x] T34 `tests/test_viewer_bridge.py` con dobles
 - [ ] T35 `qwebchannel.js`, `index.html` y `style.css`
 - [ ] T36 `viewer.js`: estados, parseo tolerante, handshake y encuadre
 - [ ] T37 `viewer.js`: render de malla con z-sorting y wireframe
