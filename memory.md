@@ -11,7 +11,7 @@
 - **Estructura creada:** `core_rust/`, `py_bridge/`, `app/`, `viewer/`, `specs/`, `tests/`, `assets/meshes/`, `scripts/`, `.github/workflows/`.
 - **Repositorio:** `https://github.com/osravaco-hub/Simulations` (privado; la cuenta de GitHub es `osravaco-hub`, distinta del `user.name` local `Osravaco`). Rama `main`, commit inicial `f347a13`, 70 archivos y 1,14 MB: sin `.venv`, `core_rust/target`, cachés ni binarios.
 - **Entorno:** `.\scripts\bootstrap.ps1` / `./scripts/bootstrap.sh` idempotentes (validan versiones, instalan dependencias y compilan el núcleo solo si las fuentes son más nuevas que el artefacto). `requirements.txt` (runtime), `requirements-dev.txt` (pruebas, lint, maturin) y `requirements-ml.txt` (torch opcional). CI en `.github/workflows/ci.yml` (Windows + Linux): el primer `push` lo dispara, **resultado aún no comprobado** (no hay `gh` ni API con permisos).
-- **Contrato de escena:** `py_bridge/scene.py` (`Mesh`, `Skeleton`, `Scene`, `SceneError`, JSON v1 determinista), `specs/rig-studio-foundation/scene.schema.json`, 5 fixtures, 2 activos de ejemplo y **164 pruebas pytest** en verde (`.\.venv\Scripts\python.exe -m pytest -q`). Defectos **D-1** y **D-2** de la verificación de la Fase 1 ya corregidos.
+- **Contrato de escena:** `py_bridge/scene.py` (`Mesh`, `Skeleton`, `Scene`, `SceneError`, JSON v1 determinista), `specs/rig-studio-foundation/scene.schema.json`, 5 fixtures, 2 activos de ejemplo y **165 pruebas pytest** en verde (`.\.venv\Scripts\python.exe -m pytest -q`). Defectos **D-1** y **D-2** de la verificación de la Fase 1 ya corregidos.
 - **Núcleo nativo:** compila como `cdylib` con PyO3 (`rustc 1.100.0`, host `x86_64-pc-windows-msvc`, `rust-version = "1.88"`, wheel `cp311-abi3-win_amd64`). Expone `version()`, `add()`, `bounds()`, `normals()`, `normalize_unit_aabb()` y `mesh_stats()`; `_spike_len` **ya no existe**. `error.rs` centraliza los mensajes de design §4.7.1 y `geometry.rs` las cuatro operaciones puras (21 pruebas `cargo test --no-default-features`). `bounds` **solo acepta búfer** (cambio incompatible de RF-20). Línea base en `core_rust/benches/baseline.md`: `bounds` 4,04 ms ✅, `normals` 47,71 ms ❌ frente a los 30 ms de CA-19.
 - **MagicArticulate:** adaptador con import perezoso de torch; `load()`/`articulate()` lanzan `PendingFeatureError` (feature `magicarticulate-backend`).
 - **Puente geométrico:** `py_bridge/geometry.py` normaliza numpy (`as_vertices`/`as_faces_u32`), delega en el núcleo y decodifica (`from_f32_bytes`); expone `bounds`, `normals`, `normalize_unit_aabb`, `mesh_stats` y `MeshStats.describe()`. Los errores del núcleo suben sin envolver.
@@ -45,6 +45,7 @@
 | 2026-11-24 | La prueba de GIL compara **tasa de ticks** (ratio > 5), no el 1000× de design §6.4 | En CPython 3.15 la llamada de control `sum(range(N))` también cede el GIL (`ticks_control ≈ 307 000`), así que el factor 1000 es inalcanzable por construcción; la tasa sí distingue retener de liberar (4,5 M ticks nativo vs 307 k) |
 | 2026-11-24 | `scripts/bootstrap.ps1` se guarda en **UTF-8 con BOM** y compone la ruta de `site-packages` con `Join-Path` | Windows PowerShell 5.1 lee los `.ps1` sin BOM como ANSI (rompe los acentos) y decodifica mal la salida de Python cuando la ruta tiene acentos (fallo real en la primera ejecución: `Test-Path` daba `False` sobre una ruta existente) |
 | 2026-11-24 | `.gitattributes` con `* text=auto` y `*.sh text eol=lf`, `*.ps1 text eol=crlf` | `core.autocrlf=true` de Windows escribiría `bootstrap.sh` con CRLF en cada clon y bash lo rechazaría en Linux/CI; el índice guarda LF en todos los archivos |
+| 2026-11-28 | Acceso directo `rig-studio` (`[project.scripts] rig-studio = "app.main:main"`) además de `python -m app.main` | Es la forma corta de abrir la app desde cualquier carpeta una vez instalado el proyecto; `python -m app.main` sigue funcionando sin instalar (cwd = raíz) |
 
 ## Deuda técnica conocida
 
@@ -63,6 +64,18 @@
 ---
 
 ## Historial de cambios
+
+### [2026-11-28 21:20] — Cómo abrir la app: acceso directo `rig-studio` y README de arranque
+- **Agente:** `sdd-orchestrator` (a petición del usuario: «¿cómo instalo o abro la app en local?»)
+- **Feature / módulo:** empaquetado y documentación de arranque
+- **Archivos tocados:**
+  - `pyproject.toml` (`[project.scripts] rig-studio = "app.main:main"`)
+  - `README.md` («Ejecutar la app» reescrita: venv, una línea, `rig-studio`, clon nuevo, qué debe verse)
+  - `tests/test_bootstrap.py` (`test_acceso_directo_de_la_app`)
+  - `memory.md` (decisión, estado y esta entrada)
+- **Qué se hizo:** tras `pip install -e .` el entorno genera `.venv\Scripts\rig-studio.exe`; se probó que arranca y sigue vivo a los 6 s (`QT_QPA_PLATFORM=offscreen`). Se clonó el repositorio remoto en `$env:TEMP\opencode\clon-prueba` (70 archivos) y se abrió la ventana **desde el clon**: barra `núcleo 0.1.0 · visor: WebEngine`, `QSplitter` central. `pytest -q` → **165 passed**, `ruff` limpio.
+- **Motivo:** dar al usuario una forma corta y verificada de abrir la app, y dejar por escrito el camino desde un clon vacío.
+- **Efectos colaterales / pendientes:** `rig-studio.exe` solo existe si el proyecto está instalado en el entorno (`bootstrap` ya lo hace); desde un clon sin instalar hay que usar `python -m app.main` en la raíz. No se añadió icono ni instalador: la app sigue siendo «ejecutar desde el venv».
 
 ### [2026-11-24 23:50] — Repositorio git inicializado y publicado en GitHub
 - **Agente:** `sdd-orchestrator` (a petición expresa del usuario: «sube el proyecto a mi repositorio Simulations»)

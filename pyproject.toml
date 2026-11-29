@@ -29,6 +29,11 @@ dev = [
     "maturin>=1.7,<2.0",
 ]
 
+[project.scripts]
+# Crea `.venv/Scripts/rig-studio.exe` al instalar el proyecto: la app se abre
+# con `rig-studio` sin recordar el módulo ni el directorio de trabajo.
+rig-studio = "app.main:main"
+
 [tool.setuptools]
 packages = ["app", "py_bridge"]
 

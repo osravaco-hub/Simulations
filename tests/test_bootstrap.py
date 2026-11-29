@@ -142,3 +142,14 @@ def test_gitignore_cubre_los_artefactos_generados() -> None:
         ".venv/",
     ):
         assert patron in texto, f"falta «{patron}» en .gitignore"
+
+
+def test_acceso_directo_de_la_app() -> None:
+    """`pip install -e .` crea `rig-studio` en `.venv/Scripts` (documentado en el README)."""
+    manifiesto = _texto(RAIZ / "pyproject.toml")
+    assert "[project.scripts]" in manifiesto
+    assert 'rig-studio = "app.main:main"' in manifiesto
+
+    readme = _texto(RAIZ / "README.md")
+    for forma in ("python -m app.main", "rig-studio", "bootstrap.ps1"):
+        assert forma in readme, f"el README no explica «{forma}»"

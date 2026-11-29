@@ -111,12 +111,46 @@ python -c "import core_rust, numpy as np; print(core_rust.bounds(np.zeros(6, dty
 
 ## Ejecutar la app
 
+Si ya ejecutaste `scripts/bootstrap.ps1` (o el bootstrap manual), desde la raíz del proyecto:
+
 ```powershell
-python -m app.main      # desde la raíz del proyecto
+.\.venv\Scripts\Activate.ps1
+python -m app.main
 ```
 
-La ventana abre tres paneles: **Jerarquía** (izquierda), **Visor 3D** (centro, `QWebEngineView` que carga
-`viewer/index.html`) y pestañas **Rig / Simulación** (derecha).
+Sin activar el entorno, en una sola línea:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.main
+```
+
+Si instalaste el proyecto en modo editable (`pip install -e .`, lo hace el bootstrap), también existe
+el acceso directo `rig-studio`, que funciona **desde cualquier carpeta**:
+
+```powershell
+rig-studio
+```
+
+No hay paso de compilación de frontend: el visor son archivos estáticos (`viewer/`) y se cargan tal cual.
+
+**Qué deberías ver:** la ventana abre tres paneles — **Jerarquía** (izquierda), **Visor 3D** (centro,
+`QWebEngineView` que carga `viewer/index.html`) y pestañas **Rig / Simulación** (derecha). La barra de
+estado inferior dice `núcleo 0.1.0 · visor: WebEngine`. Si dice `núcleo no disponible: …`, falta la
+extensión nativa: ejecuta `.\scripts\bootstrap.ps1` (la app arranca igual, pero sin cálculo geométrico).
+Si dice `núcleo 0.1.0 (el proyecto declara 0.2.0; recompila…)` en ámbar, el binario está desactualizado.
+
+**Desde un clon nuevo** (otra máquina o carpeta vacía):
+
+```powershell
+git clone https://github.com/osravaco-hub/Simulations.git
+cd Simulations
+.\scripts\bootstrap.ps1        # crea .venv, instala dependencias y compila el núcleo solo si hace falta
+.\.venv\Scripts\python.exe -m app.main
+```
+
+El bootstrap necesita **Rust** (lo comprueba y te dice cómo instalarlo con `winget`) y **Python 3.11+**.
+La primera ejecución tarda varios minutos porque compila el núcleo en modo `release`; las siguientes
+reutilizan `.venv` y el artefacto ya compilado.
 
 El visor necesita QtWebEngine (viene en `PySide6-Addons`) y usa **three.js r149 vendorizado** en
 `viewer/vendor/three.min.js`: sin CDN, funciona offline y no requiere servidor. También puedes abrir
