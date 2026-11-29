@@ -7,7 +7,7 @@
 
 ## Estado actual
 
-- **Fase:** scaffolding + **Fase 0** (bootstrap, 8/8) + **Fase 1** (contrato de escena) + **Fase 2 al 12/13** (núcleo geométrico completo en Rust y en `py_bridge`; T28 abierta solo por CA-19, aceptado como desviación por hardware). SDD Fases 0–2 especificadas, diseñadas y desglosadas (`proposal.md`, `spec.md`, `design.md`, `tasks.md` con 46 tareas).
+- **Fase:** scaffolding + **Fase 0** (bootstrap, 8/8) + **Fase 1** (contrato de escena) + **Fase 2 al 12/13** (núcleo geométrico completo en Rust y en `py_bridge`; T28 abierta solo por CA-19, aceptado como desviación por hardware) + **Fase 3 iniciada** (T33–T34 cerradas: `app/viewer_bridge.py` y `tests/test_viewer_bridge.py`). SDD Fases 0–3 especificadas, diseñadas y desglosadas (`proposal.md`, `spec.md`, `design.md`, `tasks.md` con 46 tareas).
 - **Estructura creada:** `core_rust/`, `py_bridge/`, `app/`, `viewer/`, `specs/`, `tests/`, `assets/meshes/`, `scripts/`, `.github/workflows/`.
 - **Repositorio:** `https://github.com/osravaco-hub/Simulations` (privado; la cuenta de GitHub es `osravaco-hub`, distinta del `user.name` local `Osravaco`). Rama `main`, commit inicial `f347a13`, 70 archivos y 1,14 MB: sin `.venv`, `core_rust/target`, cachés ni binarios.
 - **Entorno:** `.\scripts\bootstrap.ps1` / `./scripts/bootstrap.sh` idempotentes (validan versiones, instalan dependencias y compilan el núcleo solo si las fuentes son más nuevas que el artefacto). `requirements.txt` (runtime), `requirements-dev.txt` (pruebas, lint, maturin) y `requirements-ml.txt` (torch opcional). CI en `.github/workflows/ci.yml` (Windows + Linux): el primer `push` lo dispara, **resultado aún no comprobado** (no hay `gh` ni API con permisos).
@@ -76,6 +76,22 @@
 - **Qué se hizo:** tras `pip install -e .` el entorno genera `.venv\Scripts\rig-studio.exe`; se probó que arranca y sigue vivo a los 6 s (`QT_QPA_PLATFORM=offscreen`). Se clonó el repositorio remoto en `$env:TEMP\opencode\clon-prueba` (70 archivos) y se abrió la ventana **desde el clon**: barra `núcleo 0.1.0 · visor: WebEngine`, `QSplitter` central. `pytest -q` → **165 passed**, `ruff` limpio.
 - **Motivo:** dar al usuario una forma corta y verificada de abrir la app, y dejar por escrito el camino desde un clon vacío.
 - **Efectos colaterales / pendientes:** `rig-studio.exe` solo existe si el proyecto está instalado en el entorno (`bootstrap` ya lo hace); desde un clon sin instalar hay que usar `python -m app.main` en la raíz. No se añadió icono ni instalador: la app sigue siendo «ejecutar desde el venv».
+
+### [2026-11-28 22:00] — Fase 3 iniciada: canal asíncrono con el visor (T33–T34)
+- **Agente:** `sdd-orchestrator` (a petición del usuario: «dale con la fase 3»)
+- **Feature / módulo:** `app/viewer_bridge.py` y `tests/test_viewer_bridge.py`
+- **Archivos tocados:**
+  - `app/viewer_bridge.py` (nuevo)
+  - `tests/test_viewer_bridge.py` (nuevo)
+  - `specs/rig-studio-foundation/tasks.md` (Fase 3 actualizada a 2/11)
+  - `memory.md` (estado y esta entrada)
+- **Qué se hizo:**
+  - Implementación de `ViewerBridge` con signals `sceneChanged`, `scenePublished`, `channelReady`, `viewerState`, `viewerWarning` y handshake con timeout (1.5s) con fallback de inyección JS.
+  - Gestión de documentos pendientes (`_pending_document`), límite de tamaño `MAX_DOCUMENT_BYTES` (32 MiB) y envío como cadena literal de JavaScript para evitar inyección de objetos interpolados.
+  - Pruebas unitarias con dobles (`set_js_runner`, sin QtWebEngine): ciclo de vida del puente, fallback, envío de JSON correcto, handshake con `reportReady`, aviso de exceso de tamaño y acuse de recibo.
+  - 174 pruebas pytest en verde; `ruff` limpio.
+- **Motivo:** habilitar la comunicación asíncrona JSON entre PySide6 y el visor HTML (RF-13), mantener la app abierta aunque el visor falle (CA-14) y proporcionar una base para las próximas tareas de render y selección.
+- **Efectos colaterales / pendientes:** el visor (`viewer/`) todavía no tiene `qwebchannel.js`, `index.html` ni `style.css`. Sólo el puente pruebas, sin integrar en `main_window.py` (tarea T41).
 
 ### [2026-11-24 23:50] — Repositorio git inicializado y publicado en GitHub
 - **Agente:** `sdd-orchestrator` (a petición expresa del usuario: «sube el proyecto a mi repositorio Simulations»)
