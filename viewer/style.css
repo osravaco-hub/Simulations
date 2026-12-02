@@ -1,11 +1,11 @@
 :root {
-  --bg: #0e1116;
-  --panel: #151a22;
-  --line: #232c38;
-  --text: #d7dee8;
-  --muted: #7d8a9b;
-  --accent: #4cc9f0;
-  --accent-2: #f7b32b;
+  --bg: #1e1e1e;
+  --panel: #2b2b2b;
+  --line: #181818;
+  --text: #dfdfdf;
+  --muted: #8c8c8c;
+  --accent: #e78c45; /* Blender Orange accent */
+  --accent-2: #f39c12;
 }
 
 * { box-sizing: border-box; }
@@ -47,20 +47,83 @@ html, body {
 
 .pill {
   border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 2px 10px;
+  border-radius: 4px;
+  padding: 3px 10px;
   color: var(--muted);
-  background: rgba(21, 26, 34, 0.75);
+  background: rgba(43, 43, 43, 0.85);
   font-size: 11px;
 }
 
-.pill:first-child { color: var(--accent); }
+.pill:first-child { color: var(--accent); font-weight: 600; }
 
 .pill--warn {
   color: var(--accent-2);
   border-color: #4a3a12;
 }
 
+/* ─── Barra de estado (banner) ─── */
+.status {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+  max-width: 80%;
+  padding: 5px 12px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  pointer-events: none;
+  user-select: none;
+  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.state-empty { background: rgba(35, 35, 35, 0.95); border: 1px solid var(--line); color: var(--muted); }
+.state-loading { background: rgba(40, 35, 25, 0.95); border: 1px solid var(--accent); color: var(--accent); }
+.state-ready { background: rgba(25, 45, 30, 0.95); border: 1px solid #2d7d2d; color: #73f573; }
+.state-error { background: rgba(55, 20, 20, 0.95); border: 1px solid #a3341f; color: #ffb4a2; }
+.state-warning { background: rgba(55, 45, 15, 0.95); border: 1px solid #a08020; color: var(--accent-2); }
+
+/* ─── Panel de selección ─── */
+.selection {
+  position: absolute;
+  top: 42px;
+  left: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(43, 43, 43, 0.9);
+  font-size: 11px;
+  color: var(--text);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.selection__label { color: var(--accent); margin-right: 4px; }
+.selection__detail { color: var(--muted); font-family: monospace; }
+
+/* ─── Wireframe toggle ─── */
+.wireframe-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.wireframe-toggle input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+}
+
+.wireframe__label { color: var(--muted); }
+
+/* ─── Errores fatales ─── */
 .error {
   position: absolute;
   inset: auto 16px 16px 16px;

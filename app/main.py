@@ -47,46 +47,135 @@ except ImportError:  # pragma: no cover - depende de la instalación
 
 
 _STYLE = """
-QMainWindow { background: #101620; }
-QWidget { color: #d7dee8; }
+/* Blender 4.x Dark Theme aesthetic: flat headers, subtle slate panels, sharp borders */
+QMainWindow {
+    background: #1e1e1e;
+}
+QWidget {
+    color: #dfdfdf;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 11px;
+}
+/* Panels & Group Boxes (Blender Header style) */
+QWidget#panel {
+    background: #232323;
+    border: 1px solid #181818;
+    border-radius: 4px;
+}
 QLabel#panelTitle {
-    color: #7d8a9b; font-size: 11px; font-weight: 600;
-    letter-spacing: 1px; padding: 2px 0 4px 2px;
+    color: #aaaaaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    background: #2b2b2b;
+    padding: 6px 10px;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom: 1px solid #181818;
 }
+/* Tree view (Outliner style) */
 QTreeWidget {
-    background: #151a22; border: 1px solid #232c38; border-radius: 6px;
-    alternate-background-color: #121821;
+    background: #1d1d1d;
+    border: none;
+    alternate-background-color: #202020;
+    selection-background-color: #385078;
+    selection-color: #ffffff;
 }
-QTreeWidget::item { padding: 3px 2px; }
-QTreeWidget::item:selected { background: #1f2b3a; color: #ffffff; }
-QTabWidget::pane { border: 1px solid #232c38; border-radius: 6px; }
-QTabBar::tab { background: transparent; color: #7d8a9b; padding: 6px 16px; }
-QTabBar::tab:selected { color: #4cc9f0; border-bottom: 2px solid #4cc9f0; }
+QTreeWidget::item {
+    padding: 4px 6px;
+    border-bottom: 1px solid #252525;
+}
+QTreeWidget::item:selected {
+    background: #385078;
+}
+/* Tabs (Blender Editor Tabs style) */
+QTabWidget::pane {
+    background: #232323;
+    border: 1px solid #181818;
+    border-radius: 4px;
+}
+QTabBar::tab {
+    background: #2b2b2b;
+    color: #8c8c8c;
+    padding: 7px 14px;
+    border-top: 2px solid transparent;
+    border-right: 1px solid #181818;
+}
+QTabBar::tab:selected {
+    background: #232323;
+    color: #ffffff;
+    border-top: 2px solid #e78c45; /* Blender orange accent */
+}
+QTabBar::tab:hover {
+    color: #bcbcbc;
+}
+/* Buttons (Blender UI Button style) */
 QPushButton {
-    background: #1b2532; border: 1px solid #2b3746; border-radius: 6px;
-    padding: 7px 12px;
+    background: #323232;
+    color: #dfdfdf;
+    border: 1px solid #1a1a1a;
+    border-radius: 3px;
+    padding: 6px 12px;
+    font-weight: 500;
 }
-QPushButton:hover { background: #22303f; border-color: #3a4c61; }
-QPushButton:pressed { background: #4cc9f0; color: #0e1116; }
-QPushButton:checked { border-color: #f7b32b; color: #f7b32b; }
+QPushButton:hover {
+    background: #3d3d3d;
+    border-color: #555555;
+}
+QPushButton:pressed {
+    background: #e78c45;
+    color: #1e1e1e;
+    border-color: #d07a35;
+}
+QPushButton:checked {
+    background: #e78c45;
+    color: #1e1e1e;
+}
+/* Inputs & ComboBox */
 QComboBox {
-    background: #1b2532; border: 1px solid #2b3746; border-radius: 6px;
+    background: #2b2b2b;
+    color: #dfdfdf;
+    border: 1px solid #1a1a1a;
+    border-radius: 3px;
     padding: 4px 8px;
 }
+QComboBox:hover {
+    border-color: #444444;
+}
 QComboBox QAbstractItemView {
-    background: #1b2532; color: #d7dee8; border: 1px solid #2b3746;
-    selection-background-color: #24313f;
+    background: #2b2b2b;
+    color: #dfdfdf;
+    border: 1px solid #1a1a1a;
+    selection-background-color: #385078;
 }
-QHeaderView { background: #151a22; }
+/* Headers */
+QHeaderView {
+    background: #2b2b2b;
+}
 QHeaderView::section {
-    background: #151a22; color: #7d8a9b; border: none;
-    border-bottom: 1px solid #232c38; padding: 4px 6px;
+    background: #2b2b2b;
+    color: #aaaaaa;
+    border: none;
+    border-right: 1px solid #181818;
+    border-bottom: 1px solid #181818;
+    padding: 5px 8px;
+    font-weight: 600;
 }
-QToolTip { background: #1b2532; color: #d7dee8; border: 1px solid #2b3746; }
-QWidget#panel {
-    background: #101620; border: 1px solid #1a222d; border-radius: 8px;
+/* Scrollbars & Splitters */
+QSplitter::handle {
+    background: #181818;
 }
-QStatusBar { background: #0c1119; color: #7d8a9b; }
+QStatusBar {
+    background: #181818;
+    color: #8c8c8c;
+    border-top: 1px solid #252525;
+}
+QToolTip {
+    background: #2b2b2b;
+    color: #dfdfdf;
+    border: 1px solid #444444;
+    padding: 4px;
+}
 """
 
 
@@ -135,10 +224,10 @@ class RigStudioWindow(QMainWindow):
     def _build_hierarchy_panel(self) -> QWidget:
         panel = _make_panel()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(10, 10, 10, 10)
-        layout.setSpacing(6)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
 
-        title = QLabel("JERARQUÍA")
+        title = QLabel("OUTLINER / JERARQUÍA")
         title.setObjectName("panelTitle")
 
         self._tree = QTreeWidget()
@@ -159,12 +248,12 @@ class RigStudioWindow(QMainWindow):
 
     # 2) Panel central ---------------------------------------------------------
     def _build_viewport_panel(self) -> QWidget:
-        panel = QWidget()
+        panel = _make_panel()
         layout = QVBoxLayout(panel)
-        layout.setContentsMargins(4, 10, 4, 10)
-        layout.setSpacing(6)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
 
-        title = QLabel("VISOR 3D")
+        title = QLabel("VISOR 3D VIEWPORT")
         title.setObjectName("panelTitle")
 
         self._view = self._make_viewer_widget()
