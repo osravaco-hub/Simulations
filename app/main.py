@@ -104,7 +104,7 @@ QTabBar::tab {
 QTabBar::tab:selected {
     background: #232323;
     color: #ffffff;
-    border-top: 2px solid #e78c45; /* Blender orange accent */
+    border-top: 2px solid #A3FF00; /* Acento #A3FF00 */
 }
 QTabBar::tab:hover {
     color: #bcbcbc;
@@ -123,12 +123,12 @@ QPushButton:hover {
     border-color: #555555;
 }
 QPushButton:pressed {
-    background: #e78c45;
+    background: #A3FF00;
     color: #1e1e1e;
-    border-color: #d07a35;
+    border-color: #8ce000;
 }
 QPushButton:checked {
-    background: #e78c45;
+    background: #A3FF00;
     color: #1e1e1e;
 }
 /* Inputs & ComboBox */
@@ -146,7 +146,7 @@ QComboBox QAbstractItemView {
     background: #2b2b2b;
     color: #dfdfdf;
     border: 1px solid #1a1a1a;
-    selection-background-color: #385078;
+    selection-background-color: #314a1a;
 }
 /* Headers */
 QHeaderView {

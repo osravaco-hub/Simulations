@@ -4,8 +4,8 @@
   --line: #181818;
   --text: #dfdfdf;
   --muted: #8c8c8c;
-  --accent: #e78c45; /* Blender Orange accent */
-  --accent-2: #f39c12;
+  --accent: #A3FF00; /* Acid green accent */
+  --accent-2: #d4ff33;
 }
 
 * { box-sizing: border-box; }
