@@ -7,7 +7,7 @@
 
 ## Estado actual
 
-- **Fase:** scaffolding + **Fase 0** (bootstrap, 8/8) + **Fase 1** (contrato de escena) + **Fase 2 al 12/13** (núcleo geométrico completo en Rust y en `py_bridge`; T28 abierta solo por CA-19, aceptado como desviación por hardware) + **Fase 3 iniciada** (T33–T34 cerradas: `app/viewer_bridge.py` y `tests/test_viewer_bridge.py`). SDD Fases 0–3 especificadas, diseñadas y desglosadas (`proposal.md`, `spec.md`, `design.md`, `tasks.md` con 46 tareas).
+- **Fase:** scaffolding + **Fase 0** (bootstrap, 8/8) + **Fase 1** (contrato de escena) + **Fase 2 al 12/13** (núcleo geométrico completo en Rust y en `py_bridge`; T28 abierta solo por CA-19, aceptado como desviación por hardware) + **Fase 3 avanzada (6/11: T33, T34, T35, T36, T37, T38 completadas)**. SDD Fases 0–3 especificadas, diseñadas y desglosadas (`proposal.md`, `spec.md`, `design.md`, `tasks.md` con 46 tareas).
 - **Estructura creada:** `core_rust/`, `py_bridge/`, `app/`, `viewer/`, `specs/`, `tests/`, `assets/meshes/`, `scripts/`, `.github/workflows/`.
 - **Repositorio:** `https://github.com/osravaco-hub/Simulations` (privado; la cuenta de GitHub es `osravaco-hub`, distinta del `user.name` local `Osravaco`). Rama `main`, commit inicial `f347a13`, 70 archivos y 1,14 MB: sin `.venv`, `core_rust/target`, cachés ni binarios.
 - **Entorno:** `.\scripts\bootstrap.ps1` / `./scripts/bootstrap.sh` idempotentes (validan versiones, instalan dependencias y compilan el núcleo solo si las fuentes son más nuevas que el artefacto). `requirements.txt` (runtime), `requirements-dev.txt` (pruebas, lint, maturin) y `requirements-ml.txt` (torch opcional). CI en `.github/workflows/ci.yml` (Windows + Linux): el primer `push` lo dispara, **resultado aún no comprobado** (no hay `gh` ni API con permisos).
